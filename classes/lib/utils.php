@@ -23,17 +23,17 @@
  */
 
 namespace block_dedication\lib;
+
 /**
  * Utils helper class.
  */
 class utils {
-
     /**
      * List of supported logstore plugins.
      *
      * @var array
      */
-    public static $logstores = array('logstore_standard', 'logstore_standardqueued');
+    public static $logstores = ['logstore_standard', 'logstore_standardqueued'];
 
     /**
      * Return formatted events from logstores.
@@ -42,7 +42,7 @@ class utils {
      * @return array
      */
     public static function get_events_select($selectwhere, array $params) {
-        $return = array();
+        $return = [];
 
         static $allreaders = null;
 
@@ -71,7 +71,7 @@ class utils {
 
         // Sort mixed array by time ascending again only when more of a reader has added events to return array.
         if ($processedreaders > 1) {
-            usort($return, function($a, $b) {
+            usort($return, function ($a, $b) {
                 return $a->time > $b->time;
             });
         }
@@ -146,17 +146,17 @@ class utils {
 
         // Twitter Bootstrap styling.
         $isbootstrap = ($PAGE->theme->name === 'boost') ||
-                        count(array_intersect(array('boost', 'bootstrapbase'), $PAGE->theme->parents)) > 0;
+                        count(array_intersect(['boost', 'bootstrapbase'], $PAGE->theme->parents)) > 0;
         if ($isbootstrap) {
-            $styles = array(
+            $styles = [
                 'table_class' => 'table table-bordered table-hover table-sm table-condensed table-dedication',
-                'header_style' => 'background-color: #333; color: #fff;'
-            );
+                'header_style' => 'background-color: #333; color: #fff;',
+            ];
         } else {
-            $styles = array(
+            $styles = [
                 'table_class' => 'table-dedication',
-                'header_style' => ''
-            );
+                'header_style' => '',
+            ];
         }
 
         return $styles;
@@ -209,7 +209,6 @@ class utils {
         } else {
             self::calculate($timestart, $timeend);
         }
-
     }
 
     /**
@@ -221,10 +220,10 @@ class utils {
      */
     public static function calculate($timestart, $timeend) {
         global $DB;
-        mtrace("calculating stats from: " . userdate($timestart) . " to:". userdate($timeend));
+        mtrace("calculating stats from: " . userdate($timestart) . " to:" . userdate($timeend));
         // TODO: accessing logs data uses the log store reader classes - we should look at converting this to do something similar.
         // Get list of courses and users we want to calculate for.
-        $sql = "SELECT distinct ". $DB->sql_concat_join("':'", ['courseid', 'userid'])." as tmpid, courseid, userid
+        $sql = "SELECT distinct " . $DB->sql_concat_join("':'", ['courseid', 'userid']) . " as tmpid, courseid, userid
                   FROM {logstore_standard_log}
                  WHERE timecreated >= :timestart AND timecreated < :timeend AND userid > 0 AND courseid > 0";
         $records = $DB->get_recordset_sql($sql, ['timestart' => $timestart, 'timeend' => $timeend]);
@@ -279,12 +278,14 @@ class utils {
      * @param boolean $rawformat
      * @return void
      */
-    public static function timespent($courseid, $userid, $rawformat=false) {
+    public static function timespent($courseid, $userid, $rawformat = false) {
         global $DB;
-        $totaldedication = $DB->get_field_sql("SELECT SUM(timespent)
+        $totaldedication = $DB->get_field_sql(
+            "SELECT SUM(timespent)
                                                FROM {block_dedication}
                                                WHERE courseid = ? AND userid = ?",
-                                              ['courseid' => $courseid, 'userid' => $userid]);
+            ['courseid' => $courseid, 'userid' => $userid]
+        );
         if ($rawformat) {
             return $totaldedication;
         } else {
@@ -312,7 +313,7 @@ class utils {
 
         if (!empty($SESSION->local_ace_filtervalues) && $filter && file_exists($CFG->dirroot . '/local/ace/locallib.php')) {
             require_once($CFG->dirroot . '/local/ace/locallib.php');
-            list($joinsql, $wheresql, $filterparams) = local_ace_generate_filter_sql($SESSION->local_ace_filtervalues);
+            [$joinsql, $wheresql, $filterparams] = local_ace_generate_filter_sql($SESSION->local_ace_filtervalues);
 
             $sqltotal = "SELECT SUM(bd.timespent)
                         FROM {block_dedication} bd
@@ -339,7 +340,6 @@ class utils {
                       WHERE courseid = :courseid" . $sqlextra;
 
             if (!empty($groups)) {
-
                 [$sqlgroups, $paramsmembers] = $DB->get_in_or_equal($groups, SQL_PARAMS_NAMED);
                 $sqlmembers = "SELECT id, userid from {groups_members} WHERE groupid {$sqlgroups}";
                 $userids = $DB->get_records_sql_menu($sqlmembers, $paramsmembers);
