@@ -125,9 +125,11 @@ class utils {
             return trim($ohours . ' ' . $omins);
         }
         if ($mins) {
-            if ($mins < 15) { // If less than 15min, show seconds value as well as minutes.
+            // If less than 15min, show seconds value as well as minutes.
+            if ($mins < 15) {
                 return trim($omins . ' ' . $osecs);
-            } else { // If over 15min, just display a minute value.
+            } else {
+                // If over 15min, just display a minute value.
                 return trim($omins);
             }
         }
@@ -299,6 +301,7 @@ class utils {
      * @param int $courseid
      * @param int $duration
      * @param bool $filter
+     * @param array $groups
      * @return array
      */
     public static function get_average($courseid, $duration = null, bool $filter = false, array $groups = []) {
