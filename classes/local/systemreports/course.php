@@ -33,7 +33,6 @@ use pix_icon;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class course extends system_report {
-
     /**
      * Initialise report, we need to set the main table, load our entities and set columns/filters
      */
@@ -118,8 +117,10 @@ class course extends system_report {
         $param1 = database::generate_param_name();
         $wheresql = "$course.id = :$param1";
 
-        $this->add_base_condition_sql($wheresql,
-            [$param1 => $courserecord->id]);
+        $this->add_base_condition_sql(
+            $wheresql,
+            [$param1 => $courserecord->id]
+        );
 
         // Now we can call our helper methods to add the content we want to include in the report.
         $this->add_columns();
@@ -128,12 +129,14 @@ class course extends system_report {
         // Action to download individual task log.
         $this->add_action((new action(
             new moodle_url('/blocks/dedication/user.php', ['id' => $courserecord->id, 'userid' => ":userid"]),
-            new pix_icon('i/search', get_string('viewsessiondurationreport', 'block_dedication')))));
+            new pix_icon('i/search', get_string('viewsessiondurationreport', 'block_dedication'))
+        )));
 
         if (has_capability('report/log:view', \context_course::instance($courserecord->id))) {
             $this->add_action((new action(
                 new moodle_url('/report/log/user.php', ['id' => ":userid", 'course' => $courserecord->id, 'mode' => 'all']),
-                new pix_icon('i/search', get_string('alllogs')))));
+                new pix_icon('i/search', get_string('alllogs'))
+            )));
         }
 
         // Set if report can be downloaded.

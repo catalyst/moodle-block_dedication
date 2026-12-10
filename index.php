@@ -25,7 +25,7 @@
 
 require('../../config.php');
 require_once("{$CFG->libdir}/adminlib.php");
-require_once($CFG->dirroot.'/grade/lib.php');
+require_once($CFG->dirroot . '/grade/lib.php');
 
 use core_reportbuilder\system_report_factory;
 use block_dedication\local\systemreports\course;
@@ -44,7 +44,7 @@ $PAGE->set_url('/blocks/dedication/index.php', ['id' => $courseid]);
 $PAGE->set_context($context);
 $PAGE->set_pagelayout('report');
 $PAGE->add_body_class('limitedwidth');
-$PAGE->set_title("$course->fullname: ".get_string('sessionduration', 'block_dedication'));
+$PAGE->set_title("$course->fullname: " . get_string('sessionduration', 'block_dedication'));
 $PAGE->set_heading($course->fullname);
 
 // Fetch the current groupid.
@@ -67,12 +67,18 @@ if (!empty($groups)) {
 $config = get_config('block_dedication');
 
 if (!empty($config->ignore_sessions_limit)) {
-    echo html_writer::div(get_string('excludesessionslessthan', 'block_dedication',
-                              utils::format_dedication($config->ignore_sessions_limit)));
+    echo html_writer::div(get_string(
+        'excludesessionslessthan',
+        'block_dedication',
+        utils::format_dedication($config->ignore_sessions_limit)
+    ));
 }
 if (!empty($config->lastcalculated)) {
-    echo html_writer::span(get_string('lastupdated', 'block_dedication',
-        userdate($config->lastcalculated, get_string('strftimedatetimeshort', 'core_langconfig'))), 'dimmed_text');
+    echo html_writer::span(get_string(
+        'lastupdated',
+        'block_dedication',
+        userdate($config->lastcalculated, get_string('strftimedatetimeshort', 'core_langconfig'))
+    ), 'dimmed_text');
 }
 
 $report = system_report_factory::create(course::class, context_course::instance($courseid));

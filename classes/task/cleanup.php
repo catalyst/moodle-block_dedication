@@ -27,7 +27,6 @@ namespace block_dedication\task;
  * Scheduled task to delete logs with origin cli and restore.
  */
 class cleanup extends \core\task\scheduled_task {
-
     /**
      * Get a descriptive name for this task (shown to admins).     *
      * @return string
@@ -49,12 +48,18 @@ class cleanup extends \core\task\scheduled_task {
         }
 
         $loglifetime = time() - ($loglifetime * 3600 * 24); // Value in days.
-        $lifetimep = array($loglifetime);
+        $lifetimep = [$loglifetime];
         $start = time();
 
-        while ($min = $DB->get_field_select("block_dedication", "MIN(timestart)",
-        "timestart < ?", $lifetimep)) {
-            $params = array(min($min + 3600 * 24, $loglifetime));
+        while (
+            $min = $DB->get_field_select(
+                "block_dedication",
+                "MIN(timestart)",
+                "timestart < ?",
+                $lifetimep
+            )
+        ) {
+            $params = [min($min + 3600 * 24, $loglifetime)];
             // Delete cli and restore logs.
             $DB->delete_records_select("block_dedication", "timestart < ? ", $params);
             if (time() > $start + 1200) {
@@ -66,4 +71,3 @@ class cleanup extends \core\task\scheduled_task {
         mtrace(" Deleted old records from block_dedication table.");
     }
 }
-

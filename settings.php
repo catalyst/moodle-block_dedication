@@ -22,25 +22,30 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
-    $settings->add(new admin_setting_configduration('block_dedication/ignore_sessions_limit',
+    $settings->add(new admin_setting_configduration(
+        'block_dedication/ignore_sessions_limit',
         new lang_string('ignore_sessions_limit', 'block_dedication'),
-        new lang_string('ignore_sessions_limit_desc', 'block_dedication') ,
-        1 * MINSECS, PARAM_INT)
-    );
+        new lang_string('ignore_sessions_limit_desc', 'block_dedication'),
+        1 * MINSECS,
+        PARAM_INT
+    ));
 
-    $settings->add(new admin_setting_configduration('block_dedication/session_limit',
+    $settings->add(new admin_setting_configduration(
+        'block_dedication/session_limit',
         new lang_string('session_limit', 'block_dedication'),
         new lang_string('session_limit_desc', 'block_dedication'),
-        HOURSECS, PARAM_INT)
-    );
+        HOURSECS,
+        PARAM_INT
+    ));
 
     $settings->add(new admin_setting_configduration(
         'block_dedication/allloglifetime',
         new lang_string('allloglifetime', 'block_dedication'),
-        new lang_string('configallloglifetime', 'block_dedication'), YEARSECS, PARAM_INT));
-
+        new lang_string('configallloglifetime', 'block_dedication'),
+        YEARSECS,
+        PARAM_INT
+    ));
 }
