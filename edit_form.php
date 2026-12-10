@@ -21,7 +21,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_dedication_edit_form extends block_edit_form {
-
     /**
      * Custom settings for block.
      *
@@ -34,6 +33,5 @@ class block_dedication_edit_form extends block_edit_form {
 
         $mform->addElement('selectyesno', 'config_show_dedication', get_string('showestimatedtime', 'block_dedication'));
         $mform->addHelpButton('config_show_dedication', 'showestimatedtime', 'block_dedication');
-
     }
 }
