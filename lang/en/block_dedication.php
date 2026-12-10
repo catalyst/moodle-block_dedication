@@ -79,8 +79,6 @@ $string['timespentreport'] = 'Full report';
 $string['totaltimespent'] = '<strong>Total of all time spent in course:</strong> {$a}';
 $string['user_dedication_datasource'] = 'User dedication';
 
-$string['period'] = 'Period since <em>{$a->mintime}</em> to <em>{$a->maxtime}</em>';
-$string['perioddiff'] = '<strong>Elapsed time:</strong>  {$a}';
 $string['userdedication'] = 'Detailed course dedication of <em>{$a}</em>.';
 // Block form.
 $string['showestimatedtime'] = 'Show estimated time spent to users';

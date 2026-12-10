@@ -35,7 +35,9 @@ class block_dedication extends block_base {
         $this->title = get_string('pluginname', 'block_dedication');
     }
 
-    /** Block level config. */
+    /**
+     * Block level config.
+     */
     public function specialization() {
         // Previous block versions didn't have config settings.
         if ($this->config === null) {
