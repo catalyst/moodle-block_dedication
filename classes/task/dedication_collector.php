@@ -21,6 +21,7 @@
  * @author Pramith Dayananda <pramithd@catalyst.net.nz>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace block_dedication\task;
 
 use block_dedication\lib\utils;
@@ -29,7 +30,6 @@ use block_dedication\lib\utils;
  * Dedication data generator task.
  */
 class dedication_collector extends \core\task\scheduled_task {
-
     /**
      * Return the task's name as shown in admin screens.
      *
