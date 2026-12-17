@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_dedication';
-$plugin->release = 2026022601;
-$plugin->version = 2026022601;
+$plugin->release = 2026022602;
+$plugin->version = 2026022602;
 $plugin->requires = 2025041400; // Requires 5.0.
 $plugin->maturity = MATURITY_STABLE;
-$plugin->supported = [500, 501];
+$plugin->supported = [500, 503];
