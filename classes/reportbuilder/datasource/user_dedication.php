@@ -78,12 +78,14 @@ class user_dedication extends datasource {
         $coursecatentity = new course_category();
         $categories = $coursecatentity->get_table_alias('course_categories');
         $this->add_entity($coursecatentity
+            ->add_joins($courseentity->get_joins())
             ->add_join("JOIN {course_categories} {$categories} ON {$categories}.id = {$course}.category"));
 
         // Join the enrolment method entity.
         $enrolentity = new enrol();
         $enrol = $enrolentity->get_table_alias('enrol');
         $this->add_entity($enrolentity
+            ->add_joins($courseentity->get_joins())
             ->add_join("LEFT JOIN {enrol} {$enrol} ON {$enrol}.courseid = {$course}.id"));
 
         // Join the enrolments entity.
